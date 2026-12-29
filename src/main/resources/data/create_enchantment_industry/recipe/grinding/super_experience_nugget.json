@@ -1,0 +1,5 @@
+{
+  "type": "create_enchantment_industry:grinding",
+  "ingredients": [{ "item": "create_enchantment_industry:super_experience_nugget" }],
+  "results": [{ "id": "create_enchantment_industry_expansion:super_experience", "amount": 3 }]
+}

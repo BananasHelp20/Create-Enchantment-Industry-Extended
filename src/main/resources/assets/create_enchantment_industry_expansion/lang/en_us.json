@@ -1,0 +1,19 @@
+{
+  "block.create_enchantment_industry_expansion.thunder_block": "Block of Thunder",
+  "block.create_enchantment_industry_expansion.charging_glass": "Glass",
+  "block.create_enchantment_industry_expansion.super_experience": "Liquid Super Experience",
+  "fluid.create_enchantment_industry_expansion.super_experience": "Liquid Super Experience",
+  "item.create_enchantment_industry_expansion.super_experience_bucket": "Bucket o' Super Enchanting",
+  "create_enchantment_industry_expansion.ponder.thunder_charging.header": "Capturing Thunder in Glass",
+  "create_enchantment_industry_expansion.ponder.thunder_charging.text_1": "Place an ordinary glass block, then place an upright lightning rod directly on top.",
+  "create_enchantment_industry_expansion.ponder.thunder_charging.text_2": "Five separate lightning strikes on this rod charge the glass. Repeated flashes of one bolt count only once.",
+  "create_enchantment_industry_expansion.ponder.thunder_charging.text_3": "After the fifth strike, the glass becomes a Block of Thunder. The lightning stays enclosed inside.",
+  "create_enchantment_industry_expansion.ponder.thunder_charging.text_4": "Partial charges survive world reloads. Breaking and replacing the glass resets them; stained glass and panes do not work.",
+  "create_enchantment_industry_expansion.ponder.thundering.header": "Bulk Thundering with an Encased Fan",
+  "create_enchantment_industry_expansion.ponder.thundering.text_1": "Power an Encased Fan and blow its air through a Block of Thunder.",
+  "create_enchantment_industry_expansion.ponder.thundering.text_2": "Put items downstream on a depot, belt, or on the ground. The thunder block is a reusable catalyst.",
+  "create_enchantment_industry_expansion.ponder.thundering.text_3": "Experience nuggets, blocks, and filled buckets upgrade to their super forms one for one.",
+  "create_enchantment_industry_expansion.ponder.thundering.text_4": "Whole stacks use Create's normal fan processing time. Other items remain unchanged.",
+  "create_enchantment_industry_expansion.ponder.super_experience.header": "Handling Liquid Super Experience",
+  "create_enchantment_industry_expansion.ponder.super_experience.text_1": "Thunder a Bucket o' Enchanting to obtain a Bucket o' Super Enchanting. No extra empty bucket is produced."
+}

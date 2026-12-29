@@ -1,0 +1,12 @@
+All Rights Reserved.
+
+No permission to use, copy, modify, distribute or sublicense this project is
+granted except as permitted by applicable law or by the rights holder.
+
+Third-party dependencies retain their respective licenses and are not included
+in the built expansion jar. The Gradle wrapper is distributed under Apache-2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+Exception: the three palette-remapped super experience PNG textures retain the
+upstream Create: Enchantment Industry LGPL-3.0-or-later license. Their attribution
+and license are provided under META-INF/licenses/ in the mod resources.

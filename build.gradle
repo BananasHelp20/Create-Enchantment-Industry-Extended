@@ -1,0 +1,110 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.152'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = "${rootProject.name}-${minecraft_version}"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.dragons.plus/releases' }
+    maven { url = 'https://maven.createmod.net' }
+    maven { url = 'https://mvn.devos.one/snapshots' }
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://maven.fallenbreath.me/releases' }
+    maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven' }
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            if (providers.gradleProperty('validatePonder').isPresent()) {
+                systemProperty 'ceie.validatePonder', 'true'
+            }
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Published metadata brings Create, Dragons Plus, Ponder and Flywheel into dev runs.
+    // These are external mods, never bundled into the expansion jar.
+    implementation "plus.dragons.createenchantmentindustry:create-enchantment-industry-${minecraft_version}:${enchantment_industry_version}"
+    implementation "plus.dragons.createdragonsplus:create-dragons-plus-${minecraft_version}:1.11.9"
+    // Development convenience only: not bundled or required by the released expansion.
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:19.76.1.484"
+}
+
+def metadataProperties = [
+        mod_id: mod_id,
+        mod_name: mod_name,
+        mod_version: mod_version,
+        mod_license: mod_license,
+        minecraft_version_range: minecraft_version_range,
+        neo_version_range: neo_version_range,
+        loader_version_range: loader_version_range,
+        create_version_range: create_version_range,
+        enchantment_industry_version_range: enchantment_industry_version_range
+]
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    inputs.properties metadataProperties
+    expand metadataProperties
+    from 'src/main/templates'
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+
+sourceSets.main.resources {
+    srcDir generateModMetadata
+}
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.withType(Jar).configureEach {
+    from 'LICENSE'
+    exclude '**/gametest/**'
+    exclude 'data/create_enchantment_industry_expansion/structure/test_empty.nbt'
+}
+
+tasks.named('sourcesJar', Jar) {
+    from('tools') {
+        into 'tools'
+    }
+}
+
+idea.module.downloadSources = true

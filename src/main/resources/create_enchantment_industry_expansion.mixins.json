@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.williamriegler.ceie.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["LightningRodBlockMixin", "ExperienceHatchBehaviourMixin", "ExperienceHelperMixin", "ExperienceFuelMixin", "BlazeExperienceCapacityMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

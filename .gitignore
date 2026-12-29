@@ -1,0 +1,16 @@
+.gradle/
+build/
+run/
+run-data/
+out/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+src/generated/resources/.cache/
+*.log
+__pycache__/
+*.py[cod]
+/comparison.png

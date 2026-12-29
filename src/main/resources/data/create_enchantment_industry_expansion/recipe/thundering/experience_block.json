@@ -1,0 +1,5 @@
+{
+  "type": "create_enchantment_industry_expansion:thundering",
+  "ingredients": [{ "item": "create:experience_block" }],
+  "results": [{ "id": "create_enchantment_industry:super_experience_block" }]
+}

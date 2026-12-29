@@ -1,0 +1,9 @@
+The three super experience textures in this expansion are palette-remapped versions
+of the experience fluid and bucket textures from Create: Enchantment Industry.
+The normal/super experience block pair from Create and Create: Enchantment Industry
+is recorded for reference; the liquid uses its own vibrant cyan-blue palette. Original artwork and all unchanged pixels retain
+their original copyrights and licenses (LGPL-3.0-or-later for Enchantment Industry).
+
+Source: https://github.com/DragonsPlusMinecraft/CreateEnchantmentIndustry
+Palette reference: https://github.com/Creators-of-Create/Create
+Reproduction script: tools/recolor_super_experience.py in this project's sources.

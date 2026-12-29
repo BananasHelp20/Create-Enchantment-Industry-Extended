@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create_enchantment_industry_expansion:fluid/super_experience_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_enchantment_industry_expansion:fluid/super_experience_flow"
+    }
+  ]
+}
