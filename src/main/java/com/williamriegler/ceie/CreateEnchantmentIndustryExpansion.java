@@ -5,6 +5,8 @@ import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import com.simibubi.create.api.effect.OpenPipeEffectHandler;
 import net.minecraft.world.level.block.DispenserBlock;
 import plus.dragons.createdragonsplus.common.fluids.StandardDispenserBehaviour;
@@ -20,7 +22,13 @@ public final class CreateEnchantmentIndustryExpansion {
         ExpansionContent.register(modBus);
         ExpansionRecipes.register(modBus);
         modBus.addListener(this::setup);
+        modBus.addListener(this::capabilities);
         LOGGER.info("Create Enchantment Industry Expansion loaded");
+    }
+
+    private void capabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ExpansionContent.SUPER_PRINTER_ENTITY.get(),
+                SuperPrinterBlockEntity::getFluidHandler);
     }
 
     private void setup(FMLCommonSetupEvent event) {

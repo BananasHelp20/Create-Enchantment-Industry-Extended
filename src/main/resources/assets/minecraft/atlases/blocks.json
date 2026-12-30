@@ -7,6 +7,16 @@
     {
       "type": "minecraft:single",
       "resource": "create_enchantment_industry_expansion:fluid/super_experience_flow"
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/smart_pipe_2"
+      ],
+      "palette_key": "create_enchantment_industry_expansion:palette/printer_original",
+      "permutations": {
+        "ceie_netherite": "create_enchantment_industry_expansion:palette/printer_netherite"
+      }
     }
   ]
 }

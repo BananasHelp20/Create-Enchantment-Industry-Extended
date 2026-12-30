@@ -15,6 +15,8 @@ public final class ExpansionClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ExpansionContent.THUNDER_BLOCK_ENTITY.get(), ThunderBlockRenderer::new);
+        event.registerBlockEntityRenderer(ExpansionContent.SUPER_PRINTER_ENTITY.get(),
+                plus.dragons.createenchantmentindustry.common.fluids.printer.PrinterRenderer::new);
     }
 
     @SubscribeEvent

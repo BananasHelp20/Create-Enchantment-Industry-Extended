@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create_enchantment_industry_expansion:block/super_printer"
+    },
+    "facing=east": {
+      "model": "create_enchantment_industry_expansion:block/super_printer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create_enchantment_industry_expansion:block/super_printer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create_enchantment_industry_expansion:block/super_printer",
+      "y": 270
+    }
+  }
+}

@@ -75,6 +75,38 @@ Super buckets count as special fuel and return an empty bucket. Filling with a
 super bucket or a pump activates super mode, like a Cake o' Enchanting. Pipes
 can connect to the sides as well as underneath, and heat changes update immediately.
 
+## Super Printer
+
+Craft one **Super Printer** in a crafting table using a horizontal row:
+
+```text
+Netherite Ingot | Printer | Netherite Ingot
+```
+
+Place it two blocks above a belt or depot, just like the normal Printer. Set an
+enchanted source in its filter slot: swords, armor, enchanted books, Enchanting
+Templates, Super Enchanting Templates, and other enchanted items are supported.
+The source remains in the filter and is never consumed.
+
+The printer copies those enchantments onto compatible equipment, books, or either
+kind of Enchanting Template. A plain book becomes an enchanted book; templates
+store the enchantments for later use. Already-enchanted items, books, and templates
+are valid sources, but cannot be printed on. Both printer variants skip already-
+enchanted targets in every printing mode without consuming ink or experience.
+Custom names, durability, and other data on unenchanted targets are preserved.
+Incompatible jobs consume no fluid. Books and
+templates can store enchantments without equipment-type restrictions.
+
+Enchantment printing uses **liquid super experience** and Enchantment Industry's
+configured enchanted-book printing costs and denylist. The Super Printer holds
+**50,000 mB** and rejects normal experience; normal Printers reject super experience.
+Other printer functions and their inks, such as name-tag and written-book printing,
+remain available. The upgraded block uses the normal animated printer mechanism,
+with a netherite base and the normal printer's detailed front plate recolored
+from brass to netherite, with the brown housing changed to darker gray. All
+original shading, pattern details, and transparency are preserved. It appears in Enchantment
+Industry's existing creative tab.
+
 ## Ponder guides
 
 Hover an item and hold **W** to Ponder:
@@ -82,7 +114,7 @@ Hover an item and hold **W** to Ponder:
 - **Block of Thunder:** capturing five lightning strikes and bulk thundering.
 - **Bucket o' Super Enchanting:** bucket conversion through thundering.
 
-The Block of Thunder and super bucket appear in Enchantment Industry's existing
+The Block of Thunder, super bucket, and Super Printer appear in Enchantment Industry's existing
 creative inventory tab. The expansion does not add a separate tab.
 
 ## Requirements
@@ -110,7 +142,7 @@ $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.6.7-hotspot'
 
 On Linux/macOS, use `./gradlew build` and `./gradlew runClient` with Java 21.
 The first build downloads Minecraft development files and may take several minutes.
-The installable mod is `build/libs/create-enchantment-industry-expansion-1.21.1-0.1.0.jar`.
+The installable mod is `build/libs/create-enchantment-industry-expansion-1.21.1-0.2.0.jar`.
 The `-sources.jar` is for development only.
 
 `./gradlew.bat runServer` starts a dedicated development server in `run/`.
@@ -123,13 +155,18 @@ Read and accept Minecraft's EULA in `run/eula.txt` before using the server.
 ./gradlew.bat runGameTestServer
 ```
 
-The fourteen integration tests cover the shared creative tab without duplicate
+The twenty-three integration tests cover the shared creative tab without duplicate
 entries, five distinct lightning strikes, charge persistence, valid placement,
 fan and depot processing, nugget and bucket conversion, fluid properties and
 recipes, safe hatch bucket transfers, player XP withdrawal, and the 40,000 mB
 blaze machine reserves with both fluid types, overflow, saving, and item fuels.
 They also exercise actual bucket clicks and Create pump/pipe transfers into both
 machines, asserting that only the super reserve fills and super mode activates.
+Super Printer tests cover crafting, capacity and fluid separation, 25 enchanted
+source/target combinations, target restrictions and item-data preservation, real depot
+printing and exact fluid costs, inherited name printing, source reloads, and safe
+schematic serialization. Already-enchanted book targets are checked for rejection
+and zero fluid consumption on a real depot.
 Test classes and the test structure are excluded from release jars.
 
 `./gradlew.bat runClient -PvalidatePonder` also compiles and executes all three
@@ -170,3 +207,8 @@ Upstream references:
 - [NeoForge 1.21.1 MDK](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle)
 - [Create: Enchantment Industry source](https://github.com/DragonsPlusMinecraft/CreateEnchantmentIndustry)
 - [Enchantment Industry published artifacts](https://maven.dragons.plus/releases/plus/dragons/createenchantmentindustry/create-enchantment-industry-1.21.1/maven-metadata.xml)
+
+`python tools/generate_super_printer_palette.py --create-jar CREATE.jar` regenerates
+the two palette rows for the front plate. Minecraft applies the palette swap to
+Create's original texture during resource loading, preserving the original pixels
+and transparency. A side-by-side preview is written under `build/reports/`.

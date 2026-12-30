@@ -1,0 +1,8 @@
+{
+  "parent": "create_enchantment_industry:block/printer/item",
+  "textures": {
+    "tank_bottom": "minecraft:block/netherite_block",
+    "filter": "create:block/smart_pipe_2_ceie_netherite",
+    "particle": "minecraft:block/netherite_block"
+  }
+}

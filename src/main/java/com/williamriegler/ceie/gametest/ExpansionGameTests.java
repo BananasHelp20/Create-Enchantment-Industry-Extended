@@ -76,6 +76,8 @@ public final class ExpansionGameTests {
                     "Enchantment Industry's original items must remain in the shared tab");
             helper.assertTrue(items.stream().filter(stack -> stack.is(ExpansionContent.THUNDER_BLOCK.get().asItem())).count() == 1, "Thunder block must appear exactly once");
             helper.assertTrue(items.stream().filter(stack -> stack.is(ExpansionContent.SUPER_EXPERIENCE.getBucket().get())).count() == 1, "Super experience bucket must appear exactly once");
+            helper.assertTrue(items.stream().filter(stack -> stack.is(ExpansionContent.SUPER_PRINTER.asItem())).count() == 1,
+                    "Super Printer must appear exactly once in Enchantment Industry's existing tab");
         }
         helper.succeed();
     }
